@@ -1,0 +1,15 @@
+{
+  "name": "chaitanya",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@testdino/playwright": "^2.11.8",
+    "@types/node": "^26.6.11"
+  }
+}
