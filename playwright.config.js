@@ -1,5 +1,5 @@
 
-// @ts-check
+ // @ts-check
 import { defineConfig, devices } from '@playwright/test';
 
 /**
@@ -10,7 +10,7 @@ export default defineConfig({
 
   /* Run tests in files in parallel */
   fullyParallel: true,
-
+  
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
 
@@ -22,8 +22,9 @@ export default defineConfig({
 
   /* Reporters: HTML report + TestDino */
   reporter: [
-  ['html'],
-  ['@testdino/playwright', { token: process.env.TESTDINO_TOKEN }],
+    ['html'],
+    [process.env.CI ? 'dot' : 'list'],
+    ['@testdino/playwright', { token: process.env.TESTDINO_TOKEN }],
   ],
 
   /* Shared settings for all projects */
@@ -49,10 +50,6 @@ export default defineConfig({
       use: { ...devices['Desktop Safari'] },
     },
   ],
-  reporter: [
-  [process.env.CI ? 'dot' : 'list'],
-  ['@testdino/playwright', { token: process.env.TESTDINO_TOKEN }],
-],
 
   /* Run your local dev server before starting the tests */
   // webServer: {
